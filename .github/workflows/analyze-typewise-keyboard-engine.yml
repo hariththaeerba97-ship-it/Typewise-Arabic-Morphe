@@ -1,8 +1,6 @@
 name: Inspect Typewise keyboard engine
 on:
   push:
-    paths:
-      - ".github/workflows/analyze-typewise-keyboard-engine.yml"
   workflow_dispatch:
 
 permissions:
