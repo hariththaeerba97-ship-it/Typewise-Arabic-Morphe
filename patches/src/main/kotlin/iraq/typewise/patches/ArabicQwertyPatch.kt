@@ -12,7 +12,7 @@ private const val NEW_LABEL = "Arabic QWERTY (Pro)"
 val arabicQwertyPatch = rawResourcePatch(
     name = "Arabic QWERTY layout",
     description = "Adds the Arabic QWERTY mapping to the existing custom-layout slot while preserving stock QWERTY.",
-    default = true,
+    default = true, // Enabled by default; still requires the app's existing Pro entitlement.
 ) {
     compatibleWith(
         Compatibility(
