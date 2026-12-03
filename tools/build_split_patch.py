@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1])
 LAYOUT = ROOT / "assets/keyboard_layouts/arabic.json"
+LANGUAGES = ROOT / "assets/languages.json"
 QWERTY = ROOT / "assets/keyboard_layouts/qwerty.json"
 SMALI = ROOT / "smali/ch/icoaching/wrio/keyboard/view/KeyboardLayoutView.smali"
 MAIN_JS_PATHS = [
@@ -144,10 +145,17 @@ def patch_smali():
     SMALI.write_text(text, encoding="utf-8")
 
 def main():
-    required = [QWERTY, SMALI, *MAIN_JS_PATHS]
+    required = [QWERTY, LANGUAGES, SMALI, *MAIN_JS_PATHS]
     for p in required:
         if not p.is_file():
             raise SystemExit(f"Required decoded file missing: {p}")
+    # Register Arabic as an actual selectable app language, not only as a layout file.
+    language_data = json.loads(LANGUAGES.read_text(encoding="utf-8"))
+    available = language_data.setdefault("available_languages", [])
+    if "ar" not in available:
+        available.append("ar")
+    LANGUAGES.write_text(json.dumps(language_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     data = json.loads(QWERTY.read_text(encoding="utf-8"))
     transform(data)
     split_ids, latin = [], []
