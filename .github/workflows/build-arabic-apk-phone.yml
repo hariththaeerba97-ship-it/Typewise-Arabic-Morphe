@@ -1,4 +1,4 @@
-name: Build Arabic Typewise APK (phone only)
+name: Build Arabic Typewise APK (phone only) # Arabic independent layout build
 on:
   push:
     paths:
