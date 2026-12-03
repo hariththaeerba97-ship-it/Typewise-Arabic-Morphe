@@ -51,6 +51,30 @@ jobs:
             > engine-source/engine-symbols.txt || true
           zip -qr typewise-keyboard-engine-source.zip engine-source
 
+      - name: Inspect original smali layout parser and split-key handling
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://raw.githubusercontent.com/iBotPeaches/Apktool/v2.11.1/scripts/linux/apktool -o apktool
+          curl -fL --retry 3 https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.11.1.jar -o apktool.jar
+          chmod +x apktool
+          ./apktool d -f -s Typewise_Offline_Keyboard_v4.4.50_-_Full.apk -o decoded
+          mkdir -p parser-inspection
+          find decoded/smali* -type f -name '*.smali' -print0 | xargs -0 grep -lE 'SplitTwoType|split1|split2|Split key type' > parser-inspection/matched-smali.txt || true
+          test -s parser-inspection/matched-smali.txt
+          while IFS= read -r file; do
+            cp --parents "$file" parser-inspection/
+          done < parser-inspection/matched-smali.txt
+          grep -RInE 'SplitTwoType|split1|split2|Split key type' decoded/smali* > parser-inspection/split-symbols.txt || true
+          zip -qr typewise-smali-parser.zip parser-inspection
+
+      - name: Upload smali parser inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: Typewise-4.4.50-SMALI-Parser-Inspection
+          path: typewise-smali-parser.zip
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Upload decompiled keyboard engine sources
         uses: actions/upload-artifact@v4
         with:
