@@ -40,7 +40,7 @@ jobs:
             exit "$JADX_STATUS"
           fi
           test -d decompiled/sources
-          grep -RIlE 'SplitKeyConfig|SplitTwoType|HexagonKeyboardLayoutView|KeyboardLayoutView|onSwipeUpCharacter|onTouchEvent|dispatchTouchEvent|performClick|characterOne|characterTwo' decompiled/sources \
+          grep -RIlE 'SplitKeyConfig|SplitTwoType|HexagonKeyboardLayoutView|KeyboardLayoutView|JsonConfig|JsonConfig\$Keyboard|onSwipeUpCharacter|onTouchEvent|dispatchTouchEvent|performClick|characterOne|characterTwo' decompiled/sources \
             > engine-source/matched-classes.txt || true
           test -s engine-source/matched-classes.txt
           while IFS= read -r file; do
