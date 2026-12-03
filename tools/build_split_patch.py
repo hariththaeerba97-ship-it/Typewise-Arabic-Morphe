@@ -9,10 +9,6 @@ ROOT = Path(sys.argv[1])
 LAYOUT = ROOT / "assets/keyboard_layouts/arabic.json"
 QWERTY = ROOT / "assets/keyboard_layouts/qwerty.json"
 SMALI = ROOT / "smali/ch/icoaching/wrio/keyboard/view/KeyboardLayoutView.smali"
-JS_PATHS = [
-    ROOT / "assets/public/5654-es2015.e705a7ffbbbc6f1fb1d7.js",
-    ROOT / "assets/public/5654-es5.e705a7ffbbbc6f1fb1d7.js",
-]
 MAIN_JS_PATHS = [
     ROOT / "assets/public/main-es2015.a5c821569d0a5ad9e3b8.js",
     ROOT / "assets/public/main-es5.a5c821569d0a5ad9e3b8.js",
@@ -148,7 +144,7 @@ def patch_smali():
     SMALI.write_text(text, encoding="utf-8")
 
 def main():
-    required = [QWERTY, SMALI, *JS_PATHS, *MAIN_JS_PATHS]
+    required = [QWERTY, SMALI, *MAIN_JS_PATHS]
     for p in required:
         if not p.is_file():
             raise SystemExit(f"Required decoded file missing: {p}")
