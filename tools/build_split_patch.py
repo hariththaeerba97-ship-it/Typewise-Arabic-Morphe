@@ -109,7 +109,7 @@ def patch_smali():
 
     .line 657
     move-result v1''','''    check-cast v1, LZ0/d$b$o;
-    invoke-virtual {v1, LZ0/d$b$o;->g()Ljava/lang/String;
+    invoke-virtual {v1}, LZ0/d$b$o;->g()Ljava/lang/String;
     move-result-object v2
     const-string v4, "ar:"
     invoke-virtual {v2, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
