@@ -57,7 +57,7 @@ jobs:
           curl -fL --retry 3 https://raw.githubusercontent.com/iBotPeaches/Apktool/v2.11.1/scripts/linux/apktool -o apktool
           curl -fL --retry 3 https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.11.1.jar -o apktool.jar
           chmod +x apktool
-          ./apktool d -f -s Typewise_Offline_Keyboard_v4.4.50_-_Full.apk -o decoded
+          ./apktool d -f Typewise_Offline_Keyboard_v4.4.50_-_Full.apk -o decoded
           mkdir -p parser-inspection
           find decoded/smali* -type f -name '*.smali' -print0 | xargs -0 grep -lE 'SplitTwoType|split1|split2|Split key type' > parser-inspection/matched-smali.txt || true
           test -s parser-inspection/matched-smali.txt
