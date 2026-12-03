@@ -31,7 +31,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p decompiled engine-source
+          set +e
           ./jadx-dist/bin/jadx --no-res -d decompiled Typewise_Offline_Keyboard_v4.4.50_-_Full.apk
+          JADX_STATUS=$?
+          set -e
+          if [ "$JADX_STATUS" -gt 3 ]; then
+            echo "JADX failed with exit code $JADX_STATUS"
+            exit "$JADX_STATUS"
+          fi
+          test -d decompiled/sources
           grep -RIlE 'SplitKeyConfig|HexagonKeyboardLayoutView|minSwipeDistanceVertical|onSwipeUpCharacter|spaceSplitOnEachKey' decompiled/sources \
             > engine-source/matched-classes.txt || true
           test -s engine-source/matched-classes.txt
