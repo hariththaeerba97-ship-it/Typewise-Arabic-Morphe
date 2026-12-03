@@ -1,0 +1,72 @@
+name: Sign Typewise APK (V2/V3)
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag containing the modified APK asset"
+        required: true
+        type: string
+      asset_name:
+        description: "Exact APK asset filename in that release"
+        required: true
+        default: "Typewise-Arabic-QWERTY-v4.4.50.apk"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from this repository release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          ASSET: ${{ inputs.asset_name }}
+        run: |
+          gh release download "$TAG" --repo "${GITHUB_REPOSITORY}" --pattern "$ASSET" --dir input
+          test -s "input/$ASSET"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;35.0.0"
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.APK_SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "Missing APK_SIGNING_KEYSTORE_BASE64 secret"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 --decode > signing.jks
+          test -s signing.jks
+
+      - name: Align and sign with APK Signature Schemes V1/V2/V3
+        env:
+          KEY_ALIAS: ${{ secrets.APK_SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.APK_SIGNING_KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.APK_SIGNING_STORE_PASSWORD }}
+          ASSET: ${{ inputs.asset_name }}
+        run: |
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -f -p 4 "input/$ASSET" aligned.apk
+          "$BT/apksigner" sign \
+            --ks signing.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "env:STORE_PASSWORD" \
+            --key-pass "env:KEY_PASSWORD" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out Typewise-Arabic-QWERTY-v4.4.50-signed.apk \
+            aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs Typewise-Arabic-QWERTY-v4.4.50-signed.apk
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Typewise-Arabic-QWERTY-v4.4.50-signed
+          path: Typewise-Arabic-QWERTY-v4.4.50-signed.apk
+          if-no-files-found: error
+          retention-days: 14
