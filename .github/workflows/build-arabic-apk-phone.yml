@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           STORE_PASS="$(openssl rand -hex 24)"
           keytool -genkeypair -noprompt -keystore ephemeral-signing.jks \
-            -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias typewise-arabic \
+            -storepass "$STORE_PASS" -keypass "$STORE_PASS" -alias typewise-arabic \
             -keyalg RSA -keysize 3072 -validity 10000 \
             -dname "CN=Typewise Arabic Test,O=Community,C=IQ"
           BT="$ANDROID_HOME/build-tools/35.0.0"
