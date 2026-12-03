@@ -174,8 +174,8 @@ def main():
     # all other languages retain the user's existing QWERTY/custom choice.
     for p in MAIN_JS_PATHS:
         js=p.read_text(encoding="utf-8")
-        old='getKeyboardLayout(t=!1){if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
-        new='getKeyboardLayout(t=!1){if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        old='if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        new='if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
         p.write_text(replace_once(js,old,new,"Arabic language layout selection"),encoding="utf-8")
     print(f"Created independent Arabic layout: {len(split_ids)} split-key entries; all Latin letter keys converted; English layout selection preserved.")
 
