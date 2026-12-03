@@ -1,0 +1,74 @@
+name: Build Arabic Typewise APK (phone only)
+on:
+  workflow_dispatch:
+    inputs:
+      source_tag:
+        description: "Release tag containing the ORIGINAL Typewise 4.4.50 APK"
+        required: true
+        type: string
+      source_asset:
+        description: "Exact original APK filename in that release"
+        required: true
+        default: "Typewise_Offline_Keyboard_v4.4.50_-_Full.apk"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout patch source
+        uses: actions/checkout@v4
+
+      - name: Download original Typewise APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.source_tag }}
+          ASSET: ${{ inputs.source_asset }}
+        run: |
+          mkdir -p input
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir input
+          test -s "input/$ASSET"
+
+      - name: Build Arabic resource patch
+        run: |
+          python3 tools/build_patch.py "input/${{ inputs.source_asset }}" unsigned-arabic.apk
+          unzip -t unsigned-arabic.apk
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;35.0.0"
+
+      - name: Generate one-time signing key and sign APK
+        run: |
+          set -euo pipefail
+          STORE_PASS="$(openssl rand -hex 24)"
+          KEY_PASS="$(openssl rand -hex 24)"
+          keytool -genkeypair -noprompt -keystore ephemeral-signing.jks \
+            -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias typewise-arabic \
+            -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=Typewise Arabic Test,O=Community,C=IQ"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -f -p 4 unsigned-arabic.apk aligned.apk
+          "$BT/apksigner" sign --ks ephemeral-signing.jks \
+            --ks-key-alias typewise-arabic --ks-pass "pass:$STORE_PASS" \
+            --key-pass "pass:$KEY_PASS" --v1-signing-enabled true \
+            --v2-signing-enabled true --v3-signing-enabled true \
+            --out Typewise-Arabic-QWERTY-v4.4.50.apk aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs Typewise-Arabic-QWERTY-v4.4.50.apk
+          rm -f ephemeral-signing.jks unsigned-arabic.apk aligned.apk
+          sha256sum Typewise-Arabic-QWERTY-v4.4.50.apk | tee SHA256SUMS.txt
+
+      - name: Upload installable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Typewise-Arabic-QWERTY-v4.4.50
+          path: |
+            Typewise-Arabic-QWERTY-v4.4.50.apk
+            SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
