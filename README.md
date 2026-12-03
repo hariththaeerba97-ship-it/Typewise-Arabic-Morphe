@@ -1,32 +1,47 @@
-# Typewise Arabic — layout research prototype
+# Typewise Arabic QWERTY — Android 4.4.50
 
-Arabic layout research for **Typewise Offline Keyboard 4.4.50**, targeting Android 16.
+A resource-only patch for **Typewise Offline Keyboard 4.4.50** (`ch.icoaching.wrio`). It uses the built-in custom Workman resource slot as the Arabic QWERTY layout, while leaving the stock QWERTY resource untouched.
 
-## Status: research prototype — not installable
+## What the patch changes
+- Replaces `assets/keyboard_layouts/workman.json` with an Arabic mapping on the original QWERTY geometry.
+- Renames the visible `Workman (Pro)` choice to `Arabic QWERTY (Pro)`.
+- Updates the English key-layout hint.
+- Does **not** change the existing Pro entitlement check or the original QWERTY layout.
+- Keeps the built-in layout identifier `workman`, so the app's existing loader and native enum can resolve it without DEX edits.
 
-The APK has been inspected and a separate Arabic 101/QWERTY-style layout draft prepared. **There is no completed Morphe patch and no modified/signed APK yet.**
+Arabic key mapping:
 
-## Contents
-- `assets/arabic_qwerty.layout.json` — independent draft; does not replace English QWERTY.
-- `docs/REVERSE_ENGINEERING.md` — confirmed APK findings and blockers.
-- `tools/validate_layout.py` — offline structural validator.
-- `tools/inspect_apk.py` — reports APK resources, DEX layout-path strings, and frontend selector allowlists.
+| English key | Arabic output | English key | Arabic output |
+|---|---|---|---|
+| Q W E R T | ض ص ث ق ف | Y U I O P | غ ع ه خ ح |
+| A S D F G | ش س ي ب ل | H J K L | ا ت ن م |
+| Z X C V B | ئ ء ؤ ر لا | N M | ى ة |
 
-## Findings
-- The APK contains nine built-in layout JSON files; Arabic is not among them.
-- The language list omits `ar`, and no Arabic language model was found.
-- DEX references existing layout resources, and the minified frontend has explicit allowlists for standard/custom layouts. Adding JSON alone will not expose Arabic in the selector.
-- The Arabic B-position emits `لا`; multi-character key output needs runtime testing.
+The `B` key emits the two-character string `لا`; this requires runtime confirmation on the target keyboard engine.
 
-## Inspect the original APK
+## Build a direct APK
 ```bash
-python tools/inspect_apk.py /path/to/Typewise.apk
+python tools/build_patch.py /path/to/Typewise_Offline_Keyboard_v4.4.50.apk /path/to/Typewise-Arabic-unsigned.apk
 ```
 
-## Validate
-```bash
-python tools/validate_layout.py assets/arabic_qwerty.layout.json
-```
-This checks structure only, not runtime compatibility.
+The generated APK must be signed before installation. For a production Android 16 build, use Morphe Desktop/Manager or Android `apksigner` so the output receives modern APK signing and alignment.
 
-Keep an untouched original APK. The repository does not redistribute the original application. Review the app license and Morphe framework requirements before redistribution.
+## Build the Morphe patch bundle
+The GitHub Actions workflow **Build Morphe patch bundle** builds the `.mpp` artifact from `patches/`. It runs on pushes affecting patch sources or by manual workflow dispatch. The source targets package `ch.icoaching.wrio`, version `4.4.50`.
+
+The patch bundle is not yet certified against a live device. After it builds, apply it to the exact original APK with Morphe and test:
+1. Select **Arabic QWERTY (Pro)** under Settings → Advanced → Key Layout.
+2. Confirm English QWERTY remains available and unchanged.
+3. Test all letters, punctuation, landscape mode, number/symbol layers, shift, delete, space, and the `لا` key.
+4. Confirm keyboard switching and Android 16 input method behavior.
+
+## Installation caution
+A patched APK is signed with a different certificate from the official release. Android will not install it as an update over the official app with a different signing key. Back up app data first; installing a separately signed APK may require uninstalling the original and can erase its local data. Keep the original APK so you can restore it.
+
+## Verification status
+- Archive-level resource patch: built and CRC-checked.
+- Stock QWERTY resource: verified unchanged.
+- Arabic mapping: 160 letter-value substitutions across all QWERTY layout variants.
+- APK signature: experimental v1 signature verified with `jarsigner` only.
+- Android 16 installation and live typing: **not yet device-tested**.
+- Morphe `.mpp`: source and CI workflow added; bundle build must pass before treating the Morphe module as ready.
