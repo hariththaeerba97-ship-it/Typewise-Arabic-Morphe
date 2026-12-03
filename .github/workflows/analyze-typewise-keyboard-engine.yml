@@ -1,0 +1,54 @@
+name: Inspect Typewise keyboard engine
+on:
+  push:
+    paths:
+      - ".github/workflows/analyze-typewise-keyboard-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-dex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original Typewise 4.4.50 APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download typewise-original-4.4.50 \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "Typewise_Offline_Keyboard_v4.4.50_-_Full.apk"
+          test -s Typewise_Offline_Keyboard_v4.4.50_-_Full.apk
+
+      - name: Download JADX CLI
+        run: |
+          curl -fL --retry 3 \
+            https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip \
+            -o jadx.zip
+          echo "1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3  jadx.zip" | sha256sum -c -
+          unzip -q jadx.zip -d jadx-dist
+
+      - name: Decompile and isolate keyboard engine classes
+        run: |
+          set -euo pipefail
+          mkdir -p decompiled engine-source
+          ./jadx-dist/bin/jadx --no-res -d decompiled Typewise_Offline_Keyboard_v4.4.50_-_Full.apk
+          grep -RIlE 'SplitKeyConfig|HexagonKeyboardLayoutView|minSwipeDistanceVertical|onSwipeUpCharacter|spaceSplitOnEachKey' decompiled/sources \
+            > engine-source/matched-classes.txt || true
+          test -s engine-source/matched-classes.txt
+          while IFS= read -r file; do
+            mkdir -p "engine-source/$(dirname "$file")"
+            cp "$file" "engine-source/$file"
+          done < engine-source/matched-classes.txt
+          grep -RInE 'SplitKeyConfig|HexagonKeyboardLayoutView|minSwipeDistanceVertical|onSwipeUpCharacter|spaceSplitOnEachKey' decompiled/sources \
+            > engine-source/engine-symbols.txt || true
+          zip -qr typewise-keyboard-engine-source.zip engine-source
+
+      - name: Upload decompiled keyboard engine sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: Typewise-4.4.50-Keyboard-Engine-Source
+          path: typewise-keyboard-engine-source.zip
+          if-no-files-found: error
+          retention-days: 30
