@@ -10,6 +10,7 @@ The APK has been inspected and a separate Arabic 101/QWERTY-style layout draft p
 - `assets/arabic_qwerty.layout.json` — independent draft; does not replace English QWERTY.
 - `docs/REVERSE_ENGINEERING.md` — confirmed APK findings and blockers.
 - `tools/validate_layout.py` — offline structural validator.
+- `tools/inspect_apk.py` — reproducible archive/DEX-string inspection.
 
 ## Findings
 - The APK contains nine built-in layout JSON files; Arabic is not among them.
@@ -22,6 +23,7 @@ See [reverse-engineering findings](docs/REVERSE_ENGINEERING.md).
 ## Validate
 ```bash
 python tools/validate_layout.py assets/arabic_qwerty.layout.json
+python tools/inspect_apk.py /path/to/Typewise.apk
 ```
 This checks structure only, not runtime compatibility.
 
