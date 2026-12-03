@@ -32,10 +32,22 @@ jobs:
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir input
           test -s "input/$ASSET"
 
-      - name: Build Arabic resource patch
+      - name: Install Apktool
         run: |
-          python3 tools/build_patch.py "input/${{ inputs.source_asset }}" unsigned-arabic.apk
+          set -euo pipefail
+          curl -fL --retry 3 https://raw.githubusercontent.com/iBotPeaches/Apktool/v2.11.1/scripts/linux/apktool -o apktool
+          curl -fL --retry 3 https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.11.1.jar -o apktool.jar
+          chmod +x apktool
+          ./apktool --version
+
+      - name: Decode, patch native split gestures, and rebuild
+        run: |
+          set -euo pipefail
+          ./apktool d -f "input/${{ inputs.source_asset }}" -o decoded
+          python3 tools/build_split_patch.py decoded
+          ./apktool b decoded -o unsigned-arabic.apk
           unzip -t unsigned-arabic.apk
+          test -s unsigned-arabic.apk
 
       - name: Install Android build tools
         run: |
