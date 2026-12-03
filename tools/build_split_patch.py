@@ -14,6 +14,7 @@ MAIN_JS_PATHS = [
     ROOT / "assets/public/main-es2015.a5c821569d0a5ad9e3b8.js",
     ROOT / "assets/public/main-es5.a5c821569d0a5ad9e3b8.js",
 ]
+EN_TRANSLATIONS = ROOT / "assets/public/assets/i18n/en.json"
 
 # Every Latin physical key maps to an Arabic base character.
 MAP = {
@@ -145,16 +146,20 @@ def patch_smali():
     SMALI.write_text(text, encoding="utf-8")
 
 def main():
-    required = [QWERTY, LANGUAGES, SMALI, *MAIN_JS_PATHS]
+    required = [QWERTY, LANGUAGES, SMALI, EN_TRANSLATIONS, *MAIN_JS_PATHS]
     for p in required:
         if not p.is_file():
             raise SystemExit(f"Required decoded file missing: {p}")
-    # Register Arabic as an actual selectable app language, not only as a layout file.
+    # Register Arabic in both language registries: the asset list and the
+    # hard-coded GlobalVars.availableLanguages array used by the language picker.
     language_data = json.loads(LANGUAGES.read_text(encoding="utf-8"))
     available = language_data.setdefault("available_languages", [])
     if "ar" not in available:
         available.append("ar")
     LANGUAGES.write_text(json.dumps(language_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    translations = json.loads(EN_TRANSLATIONS.read_text(encoding="utf-8"))
+    translations["settings.languages.ar"] = "Arabic"
+    EN_TRANSLATIONS.write_text(json.dumps(translations, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     data = json.loads(QWERTY.read_text(encoding="utf-8"))
     transform(data)
@@ -182,6 +187,9 @@ def main():
     # all other languages retain the user's existing QWERTY/custom choice.
     for p in MAIN_JS_PATHS:
         js=p.read_text(encoding="utf-8")
+        old_languages='this.availableLanguages=["af","sq","eu","br","ca","hr","cs","da","nl-be","nl","en","en-gb","et","fi","fil","fr","fr-ca","fr-ch","gl","de","de-ch","hin-en","hu","is","id","ga","it","lv","lt","ms","no","pl","pt","pt-br","ro","sk","sl","sr","es","sv","tr","vi"]'
+        new_languages=old_languages[:-1]+',"ar"]'
+        js=replace_once(js,old_languages,new_languages,"Arabic language picker registration")
         old='if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
         new='if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
         p.write_text(replace_once(js,old,new,"Arabic layout selection"),encoding="utf-8")
