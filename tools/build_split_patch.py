@@ -13,10 +13,6 @@ MAIN_JS_PATHS = [
     ROOT / "assets/public/main-es2015.a5c821569d0a5ad9e3b8.js",
     ROOT / "assets/public/main-es5.a5c821569d0a5ad9e3b8.js",
 ]
-SETTINGS_JS_PATHS = [
-    ROOT / "assets/public/5654-es2015.e705a7ffbbbc6f1fb1d7.js",
-    ROOT / "assets/public/5654-es5.e705a7ffbbbc6f1fb1d7.js",
-]
 
 # Every Latin physical key maps to an Arabic base character.
 MAP = {
@@ -148,7 +144,7 @@ def patch_smali():
     SMALI.write_text(text, encoding="utf-8")
 
 def main():
-    required = [QWERTY, SMALI, *MAIN_JS_PATHS, *SETTINGS_JS_PATHS]
+    required = [QWERTY, SMALI, *MAIN_JS_PATHS]
     for p in required:
         if not p.is_file():
             raise SystemExit(f"Required decoded file missing: {p}")
@@ -179,16 +175,10 @@ def main():
     for p in MAIN_JS_PATHS:
         js=p.read_text(encoding="utf-8")
         old='if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
-        new='if(this.globalVars.settings.settings_custom_keyboard_layout==="arabic")return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        new='if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
         p.write_text(replace_once(js,old,new,"Arabic layout selection"),encoding="utf-8")
 
-    for p in SETTINGS_JS_PATHS:
-        js=p.read_text(encoding="utf-8")
-        js=replace_once(js,'["value","workman"]','["value","arabic"]',"Arabic layout selector value")
-        js=replace_once(js,'Workman (Pro)','Arabic Hex',"Arabic layout selector label")
-        js=replace_once(js,'["dvorak","colemak","neo2","workman"]','["dvorak","colemak","neo2"]',"Arabic layout Pro gate")
-        p.write_text(js,encoding="utf-8")
-    print(f"Created independent Arabic layout: {len(split_ids)} split-key entries; all Latin letter keys converted; Arabic Hex is selectable separately; English QWERTY preserved.")
+    print(f"Created independent Arabic layout: {len(split_ids)} split-key entries; all Latin letter keys converted; Arabic language is independent; English QWERTY preserved.")
 
 if __name__ == "__main__":
     main()
