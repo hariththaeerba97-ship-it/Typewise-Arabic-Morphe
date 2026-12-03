@@ -179,7 +179,7 @@ def main():
     for p in MAIN_JS_PATHS:
         js=p.read_text(encoding="utf-8")
         old='if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
-        new='if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        new='if(this.globalVars.settings.settings_custom_keyboard_layout==="arabic")return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
         p.write_text(replace_once(js,old,new,"Arabic layout selection"),encoding="utf-8")
 
     for p in SETTINGS_JS_PATHS:
