@@ -1,0 +1,2740 @@
+{
+  "layout": {
+    "hexagon_legacy": {
+      "portrait": {
+        "columns": [
+          {
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ص"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum1",
+                    "default": {
+                      "tap": "ث",
+                      "swipeup": null,
+                      "hold": [
+                        "1"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum2",
+                    "default": {
+                      "tap": "ف",
+                      "swipeup": null,
+                      "hold": [
+                        "2"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum11",
+                    "default": {
+                      "tap": "غ",
+                      "swipeup": null,
+                      "hold": [
+                        "3"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum4",
+                    "default": {
+                      "tap": "ه",
+                      "swipeup": null,
+                      "hold": [
+                        "4"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "خ"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ض"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ش"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum5",
+                    "default": {
+                      "tap": "ق",
+                      "swipeup": null,
+                      "hold": [
+                        "5"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum6",
+                    "default": {
+                      "tap": "ل",
+                      "swipeup": null,
+                      "hold": [
+                        "6"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum7",
+                    "default": {
+                      "tap": "ع",
+                      "swipeup": null,
+                      "hold": [
+                        "7"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "م"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ح"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "shift",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "split",
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum8",
+                    "default": {
+                      "tap": "ب",
+                      "swipeup": null,
+                      "hold": [
+                        "8"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum9",
+                    "default": {
+                      "tap": "ا",
+                      "swipeup": null,
+                      "hold": [
+                        "9"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split2"
+                  },
+                  {
+                    "type": "function",
+                    "content": "backspace",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ئ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "س"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ي"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum9",
+                    "default": {
+                      "tap": "ى",
+                      "swipeup": null,
+                      "hold": [
+                        "0"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "ة"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ت"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ن"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "globe",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ء"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ؤ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ر"
+                  },
+                  {
+                    "type": "character",
+                    "content": "لا"
+                  },
+                  {
+                    "type": "split_emojinumber"
+                  },
+                  {
+                    "type": "return",
+                    "content": "return"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "portrait_numbers": {
+        "columns": [
+          {
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special1",
+                    "default": {
+                      "tap": "^",
+                      "swipeup": "~"
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "1"
+                  },
+                  {
+                    "type": "character",
+                    "content": "2"
+                  },
+                  {
+                    "type": "character",
+                    "content": "3"
+                  },
+                  {
+                    "type": "character",
+                    "content": "4"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special2",
+                    "default": {
+                      "tap": "<",
+                      "swipeup": ">",
+                      "hold": [
+                        "«",
+                        "»"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "special3",
+                    "default": {
+                      "tap": "$",
+                      "swipeup": "€",
+                      "hold": [
+                        "£"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special4",
+                    "default": {
+                      "tap": "+",
+                      "swipeup": "=",
+                      "hold": [
+                        "·"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "5"
+                  },
+                  {
+                    "type": "character",
+                    "content": "6"
+                  },
+                  {
+                    "type": "character",
+                    "content": "7"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special5",
+                    "default": {
+                      "tap": "(",
+                      "swipeup": "[",
+                      "hold": [
+                        "{"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special6",
+                    "default": {
+                      "tap": ")",
+                      "swipeup": "]",
+                      "hold": [
+                        "}"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "shift",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "split",
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "character",
+                    "content": "8"
+                  },
+                  {
+                    "type": "character",
+                    "content": "9"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split2"
+                  },
+                  {
+                    "type": "function",
+                    "content": "backspace",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "special7",
+                    "default": {
+                      "tap": "§",
+                      "swipeup": "°"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special8",
+                    "default": {
+                      "tap": "-",
+                      "swipeup": "—"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special9",
+                    "default": {
+                      "tap": "_"
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "0"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special10",
+                    "default": {
+                      "tap": "*",
+                      "swipeup": "`"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special11",
+                    "default": {
+                      "tap": "/",
+                      "swipeup": "|",
+                      "hold": [
+                        "\\"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special12",
+                    "default": {
+                      "tap": "¿",
+                      "swipeup": "¡"
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "globe",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special13",
+                    "default": {
+                      "tap": "&"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special14",
+                    "default": {
+                      "tap": "%"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special15",
+                    "default": {
+                      "tap": "@"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special16",
+                    "default": {
+                      "tap": "#"
+                    }
+                  },
+                  {
+                    "type": "split_morecharacters_mainlayout"
+                  },
+                  {
+                    "type": "return",
+                    "content": "return"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "landscape": {
+        "maxHeight": 0.5,
+        "columns": [
+          {
+            "alignment": "left",
+            "maxWidth": 0.3,
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ص"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ث"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ف"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ض"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ش"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ق"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ل"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "shift",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "split",
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ب"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ئ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "س"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ي"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ى"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "globe",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ء"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ؤ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ر"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "alignment": "right",
+            "maxWidth": 0.3,
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "غ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ه"
+                  },
+                  {
+                    "type": "character",
+                    "content": "خ"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ل"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ع"
+                  },
+                  {
+                    "type": "character",
+                    "content": "م"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ح"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ا"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split2"
+                  },
+                  {
+                    "type": "function",
+                    "content": "backspace",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ى"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ة"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ت"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ن"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "لا"
+                  },
+                  {
+                    "type": "split_emojinumber"
+                  },
+                  {
+                    "type": "return",
+                    "content": "return"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "hexagon": {
+      "portrait": {
+        "columns": [
+          {
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ص"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum1",
+                    "default": {
+                      "tap": "ث",
+                      "swipeup": null,
+                      "hold": [
+                        "1"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum2",
+                    "default": {
+                      "tap": "ف",
+                      "swipeup": null,
+                      "hold": [
+                        "2"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum11",
+                    "default": {
+                      "tap": "غ",
+                      "swipeup": null,
+                      "hold": [
+                        "3"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum4",
+                    "default": {
+                      "tap": "ه",
+                      "swipeup": null,
+                      "hold": [
+                        "4"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "خ"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ض"
+                  },
+                  {
+                    "type": "character",
+                    "content": "س"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum5",
+                    "default": {
+                      "tap": "ق",
+                      "swipeup": null,
+                      "hold": [
+                        "5"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum6",
+                    "default": {
+                      "tap": "ل",
+                      "swipeup": null,
+                      "hold": [
+                        "6"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum7",
+                    "default": {
+                      "tap": "ع",
+                      "swipeup": null,
+                      "hold": [
+                        "7"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "ن"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ح"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "shift",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ش"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ي"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum8",
+                    "default": {
+                      "tap": "ب",
+                      "swipeup": null,
+                      "hold": [
+                        "8"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum9",
+                    "default": {
+                      "tap": "ا",
+                      "swipeup": null,
+                      "hold": [
+                        "9"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "ت"
+                  },
+                  {
+                    "type": "character",
+                    "content": "م"
+                  },
+                  {
+                    "type": "function",
+                    "content": "backspace",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ئ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ء"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ؤ"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "hexnum12",
+                    "default": {
+                      "tap": "ر",
+                      "swipeup": null,
+                      "hold": [
+                        "0"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "لا"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ى"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ة"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "globe",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "split_emojinumber"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split2"
+                  },
+                  {
+                    "type": "return",
+                    "content": "return"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "portrait_numbers": {
+        "columns": [
+          {
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special1",
+                    "default": {
+                      "tap": "^",
+                      "swipeup": "~"
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "1"
+                  },
+                  {
+                    "type": "character",
+                    "content": "2"
+                  },
+                  {
+                    "type": "character",
+                    "content": "3"
+                  },
+                  {
+                    "type": "character",
+                    "content": "4"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special2",
+                    "default": {
+                      "tap": "<",
+                      "swipeup": ">",
+                      "hold": [
+                        "«",
+                        "»"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "special3",
+                    "default": {
+                      "tap": "$",
+                      "swipeup": "€",
+                      "hold": [
+                        "£"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special4",
+                    "default": {
+                      "tap": "+",
+                      "swipeup": "=",
+                      "hold": [
+                        "·"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "5"
+                  },
+                  {
+                    "type": "character",
+                    "content": "6"
+                  },
+                  {
+                    "type": "character",
+                    "content": "7"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special5",
+                    "default": {
+                      "tap": "(",
+                      "swipeup": "[",
+                      "hold": [
+                        "{"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special6",
+                    "default": {
+                      "tap": ")",
+                      "swipeup": "]",
+                      "hold": [
+                        "}"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "shift",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special7",
+                    "default": {
+                      "tap": "&"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special8",
+                    "default": {
+                      "tap": "%"
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "8"
+                  },
+                  {
+                    "type": "character",
+                    "content": "9"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special9",
+                    "default": {
+                      "tap": "#"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special10",
+                    "default": {
+                      "tap": "@"
+                    }
+                  },
+                  {
+                    "type": "function",
+                    "content": "backspace",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "special11",
+                    "default": {
+                      "tap": "§",
+                      "swipeup": "°"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special12",
+                    "default": {
+                      "tap": "-",
+                      "swipeup": "—"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special13",
+                    "default": {
+                      "tap": "_"
+                    }
+                  },
+                  {
+                    "type": "character",
+                    "content": "0"
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special14",
+                    "default": {
+                      "tap": "*",
+                      "swipeup": "`"
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special15",
+                    "default": {
+                      "tap": "/",
+                      "swipeup": "|",
+                      "hold": [
+                        "\\"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "special16",
+                    "default": {
+                      "tap": "¿",
+                      "swipeup": "¡"
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "globe",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "split_morecharacters_mainlayout"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split2"
+                  },
+                  {
+                    "type": "return",
+                    "content": "return"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "landscape": {
+        "maxHeight": 0.5,
+        "columns": [
+          {
+            "alignment": "left",
+            "maxWidth": 0.3,
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ص"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ث"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ف"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ض"
+                  },
+                  {
+                    "type": "character",
+                    "content": "س"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ق"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ل"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "shift",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ش"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ي"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ب"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ئ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ء"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ؤ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ر"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "content": "globe",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "split_emojinumber"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "alignment": "right",
+            "maxWidth": 0.3,
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "غ"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ه"
+                  },
+                  {
+                    "type": "character",
+                    "content": "خ"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ل"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ع"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ن"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ح"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "content": "ا"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ت"
+                  },
+                  {
+                    "type": "character",
+                    "content": "م"
+                  },
+                  {
+                    "type": "function",
+                    "content": "backspace",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "content": "ر"
+                  },
+                  {
+                    "type": "character",
+                    "content": "لا"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ى"
+                  },
+                  {
+                    "type": "character",
+                    "content": "ة"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "space"
+                  },
+                  {
+                    "type": "split",
+                    "id": "split2"
+                  },
+                  {
+                    "type": "return",
+                    "content": "return"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rectangle": {
+      "portrait": {
+        "defaultKeyHeight": 50,
+        "columns": [
+          {
+            "alignment": "center",
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "keynum1",
+                    "width": 1,
+                    "default": {
+                      "tap": "ض",
+                      "swipeup": null,
+                      "hold": [
+                        "1"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum2",
+                    "width": 1,
+                    "default": {
+                      "tap": "ص",
+                      "swipeup": null,
+                      "hold": [
+                        "2"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum3",
+                    "width": 1,
+                    "default": {
+                      "tap": "ث",
+                      "swipeup": null,
+                      "hold": [
+                        "3"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum4",
+                    "width": 1,
+                    "default": {
+                      "tap": "ق",
+                      "swipeup": null,
+                      "hold": [
+                        "4"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum5",
+                    "width": 1,
+                    "default": {
+                      "tap": "ف",
+                      "swipeup": null,
+                      "hold": [
+                        "5"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum6",
+                    "width": 1,
+                    "default": {
+                      "tap": "غ",
+                      "swipeup": null,
+                      "hold": [
+                        "6"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum7",
+                    "width": 1,
+                    "default": {
+                      "tap": "ع",
+                      "swipeup": null,
+                      "hold": [
+                        "7"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum8",
+                    "width": 1,
+                    "default": {
+                      "tap": "ه",
+                      "swipeup": null,
+                      "hold": [
+                        "8"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum9",
+                    "width": 1,
+                    "default": {
+                      "tap": "خ",
+                      "swipeup": null,
+                      "hold": [
+                        "9"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum0",
+                    "width": 1,
+                    "default": {
+                      "tap": "ح",
+                      "swipeup": null,
+                      "hold": [
+                        "0"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ش"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "س"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ي"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ب"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ل"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ا"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ت"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ن"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "م"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "width": 1.25,
+                    "content": "shift"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ئ"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ء"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ؤ"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ر"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "لا"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ى"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ة"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "function",
+                    "width": 1.25,
+                    "content": "backspace"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "split_emojinumber",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "split",
+                    "width": 1.25,
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space",
+                    "width": 5
+                  },
+                  {
+                    "type": "split",
+                    "width": 1.25,
+                    "id": "split2"
+                  },
+                  {
+                    "type": "return",
+                    "width": 1.25,
+                    "content": "return"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "numbers": {
+        "defaultKeyHeight": 50,
+        "columns": [
+          {
+            "alignment": "center",
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "1"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "2"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "3"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "4"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "5"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "6"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "7"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "8"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "9"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "0"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers1",
+                    "width": 1,
+                    "default": {
+                      "tap": "-",
+                      "swipeup": "–",
+                      "hold": [
+                        "_"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers2",
+                    "width": 1,
+                    "default": {
+                      "tap": "/",
+                      "swipeup": null,
+                      "hold": [
+                        "\""
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers3",
+                    "width": 1,
+                    "default": {
+                      "tap": ":",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers4",
+                    "width": 1,
+                    "default": {
+                      "tap": ";",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers5",
+                    "width": 1,
+                    "default": {
+                      "tap": "(",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers6",
+                    "width": 1,
+                    "default": {
+                      "tap": ")",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers7",
+                    "width": 1,
+                    "default": {
+                      "tap": "&",
+                      "swipeup": null,
+                      "hold": [
+                        "§"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers8",
+                    "width": 1,
+                    "default": {
+                      "tap": "@",
+                      "swipeup": null,
+                      "hold": [
+                        "§"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers9",
+                    "width": 1,
+                    "default": {
+                      "tap": "%",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "moremaths",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers10",
+                    "width": 1,
+                    "default": {
+                      "tap": ".",
+                      "swipeup": null,
+                      "hold": [
+                        "…"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers11",
+                    "width": 1,
+                    "default": {
+                      "tap": ",",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers12",
+                    "width": 1,
+                    "default": {
+                      "tap": "„",
+                      "swipeup": null,
+                      "hold": [
+                        "‚",
+                        "»",
+                        "›",
+                        "“",
+                        "‘"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers15",
+                    "width": 1,
+                    "default": {
+                      "tap": "?",
+                      "swipeup": null,
+                      "hold": [
+                        "¿"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers13",
+                    "width": 1,
+                    "default": {
+                      "tap": "\"",
+                      "swipeup": null,
+                      "hold": [
+                        "‘",
+                        "«",
+                        "‹",
+                        "”",
+                        "’"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers14",
+                    "width": 1,
+                    "default": {
+                      "tap": "'",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers16",
+                    "width": 1,
+                    "default": {
+                      "tap": "!",
+                      "swipeup": null,
+                      "hold": [
+                        "¡"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "function",
+                    "width": 1.25,
+                    "content": "backspace"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "mainlayout",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "emoji",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "space",
+                    "width": 5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "shopnomix1",
+                    "width": 1.25,
+                    "default": {
+                      "tap": ".",
+                      "swipeup": null,
+                      "hold": [
+                        "!",
+                        "?",
+                        ":",
+                        ","
+                      ]
+                    }
+                  },
+                  {
+                    "type": "return",
+                    "width": 1.25,
+                    "content": "return"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "math": {
+        "defaultKeyHeight": 50,
+        "columns": [
+          {
+            "alignment": "center",
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "numbers17",
+                    "width": 1,
+                    "default": {
+                      "tap": "[",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers18",
+                    "width": 1,
+                    "default": {
+                      "tap": "]",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers19",
+                    "width": 1,
+                    "default": {
+                      "tap": "{",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers20",
+                    "width": 1,
+                    "default": {
+                      "tap": "}",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers21",
+                    "width": 1,
+                    "default": {
+                      "tap": "#",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers22",
+                    "width": 1,
+                    "default": {
+                      "tap": "%",
+                      "swipeup": null,
+                      "hold": [
+                        "‰"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers23",
+                    "width": 1,
+                    "default": {
+                      "tap": "^",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers24",
+                    "width": 1,
+                    "default": {
+                      "tap": "*",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers36",
+                    "width": 1,
+                    "default": {
+                      "tap": "+",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers25",
+                    "width": 1,
+                    "default": {
+                      "tap": "=",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers26",
+                    "width": 1,
+                    "default": {
+                      "tap": "_",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers27",
+                    "width": 1,
+                    "default": {
+                      "tap": "\\",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers37",
+                    "width": 1,
+                    "default": {
+                      "tap": "|",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers28",
+                    "width": 1,
+                    "default": {
+                      "tap": "~",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers29",
+                    "width": 1,
+                    "default": {
+                      "tap": "<",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers29",
+                    "width": 1,
+                    "default": {
+                      "tap": ">",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "currency1",
+                    "width": 1,
+                    "default": {
+                      "tap": "$",
+                      "swipeup": null,
+                      "hold": [
+                        "¥",
+                        "¢",
+                        "₽",
+                        "₱",
+                        "₺",
+                        "₴"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "currency1",
+                    "width": 1,
+                    "default": {
+                      "tap": "£",
+                      "swipeup": null,
+                      "hold": [
+                        "₦",
+                        "₹",
+                        "₩",
+                        "฿",
+                        "₫"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "currency1",
+                    "width": 1,
+                    "default": {
+                      "tap": "€",
+                      "swipeup": null,
+                      "hold": [
+                        "₪",
+                        "Ł",
+                        "Ξ",
+                        "₿",
+                        "ɱ"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "morenumbers",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers30",
+                    "width": 1,
+                    "default": {
+                      "tap": "×",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers31",
+                    "width": 1,
+                    "default": {
+                      "tap": "÷",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers32",
+                    "width": 1,
+                    "default": {
+                      "tap": "≠",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers33",
+                    "width": 1,
+                    "default": {
+                      "tap": "π",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers34",
+                    "width": 1,
+                    "default": {
+                      "tap": "∞",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers35",
+                    "width": 1,
+                    "default": {
+                      "tap": "‰",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "numbers16",
+                    "width": 1,
+                    "default": {
+                      "tap": "!",
+                      "swipeup": null,
+                      "hold": null
+                    }
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "function",
+                    "width": 1.25,
+                    "content": "backspace"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "mainlayout",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "emoji",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "space",
+                    "width": 5
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "shopnomix1",
+                    "width": 1.25,
+                    "default": {
+                      "tap": ".",
+                      "swipeup": null,
+                      "hold": [
+                        "!",
+                        "?",
+                        ":",
+                        ","
+                      ]
+                    }
+                  },
+                  {
+                    "type": "return",
+                    "width": 1.25,
+                    "content": "return"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "landscape": {
+        "defaultKeyHeight": 50,
+        "columns": [
+          {
+            "rows": [
+              {
+                "rowItems": [
+                  {
+                    "type": "customkey",
+                    "id": "keynum1",
+                    "width": 1,
+                    "default": {
+                      "tap": "ض",
+                      "swipeup": null,
+                      "hold": [
+                        "1"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum2",
+                    "width": 1,
+                    "default": {
+                      "tap": "ص",
+                      "swipeup": null,
+                      "hold": [
+                        "2"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum3",
+                    "width": 1,
+                    "default": {
+                      "tap": "ث",
+                      "swipeup": null,
+                      "hold": [
+                        "3"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum4",
+                    "width": 1,
+                    "default": {
+                      "tap": "ق",
+                      "swipeup": null,
+                      "hold": [
+                        "4"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum5",
+                    "width": 1,
+                    "default": {
+                      "tap": "ف",
+                      "swipeup": null,
+                      "hold": [
+                        "5"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum6",
+                    "width": 1,
+                    "default": {
+                      "tap": "غ",
+                      "swipeup": null,
+                      "hold": [
+                        "6"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum7",
+                    "width": 1,
+                    "default": {
+                      "tap": "ع",
+                      "swipeup": null,
+                      "hold": [
+                        "7"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum8",
+                    "width": 1,
+                    "default": {
+                      "tap": "ه",
+                      "swipeup": null,
+                      "hold": [
+                        "8"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum9",
+                    "width": 1,
+                    "default": {
+                      "tap": "خ",
+                      "swipeup": null,
+                      "hold": [
+                        "9"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "customkey",
+                    "id": "keynum0",
+                    "width": 1,
+                    "default": {
+                      "tap": "ح",
+                      "swipeup": null,
+                      "hold": [
+                        "0"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ش"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "س"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ي"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ب"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ل"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ا"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ت"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ن"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "م"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.5
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "function",
+                    "width": 1.25,
+                    "content": "shift"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ئ"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ء"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ؤ"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ر"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "لا"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ى"
+                  },
+                  {
+                    "type": "character",
+                    "width": 1,
+                    "content": "ة"
+                  },
+                  {
+                    "type": "empty",
+                    "width": 0.25
+                  },
+                  {
+                    "type": "function",
+                    "width": 1.25,
+                    "content": "backspace"
+                  }
+                ]
+              },
+              {
+                "rowItems": [
+                  {
+                    "type": "split_emojinumber",
+                    "width": 1.25
+                  },
+                  {
+                    "type": "split",
+                    "width": 1.25,
+                    "id": "split1"
+                  },
+                  {
+                    "type": "space",
+                    "width": 5
+                  },
+                  {
+                    "type": "split",
+                    "width": 1.25,
+                    "id": "split2"
+                  },
+                  {
+                    "type": "return",
+                    "width": 1.25,
+                    "content": "return"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
