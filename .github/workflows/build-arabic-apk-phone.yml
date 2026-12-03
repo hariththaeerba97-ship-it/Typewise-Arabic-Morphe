@@ -45,9 +45,11 @@ jobs:
           ./apktool --version
 
       - name: Decode, patch native split gestures, and rebuild
+        env:
+          ASSET: ${{ inputs.source_asset || 'Typewise_Offline_Keyboard_v4.4.50_-_Full.apk' }}
         run: |
           set -euo pipefail
-          ./apktool d -f "input/${{ inputs.source_asset }}" -o decoded
+          ./apktool d -f "input/$ASSET" -o decoded
           python3 tools/build_split_patch.py decoded
           ./apktool b decoded -o unsigned-arabic.apk
           unzip -t unsigned-arabic.apk
