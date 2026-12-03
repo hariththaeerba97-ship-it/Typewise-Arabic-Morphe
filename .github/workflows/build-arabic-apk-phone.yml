@@ -1,5 +1,9 @@
 name: Build Arabic Typewise APK (phone only)
 on:
+  push:
+    paths:
+      - 'tools/build_split_patch.py'
+      - '.github/workflows/build-arabic-apk-phone.yml'
   workflow_dispatch:
     inputs:
       source_tag:
@@ -25,8 +29,8 @@ jobs:
       - name: Download original Typewise APK
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.source_tag }}
-          ASSET: ${{ inputs.source_asset }}
+          TAG: ${{ inputs.source_tag || 'typewise-original-4.4.50' }}
+          ASSET: ${{ inputs.source_asset || 'Typewise_Offline_Keyboard_v4.4.50_-_Full.apk' }}
         run: |
           mkdir -p input
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir input
