@@ -4,6 +4,7 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.rawResourcePatch
 
+// Targeted to the exact 4.4.50 offline package; do not broaden without APK inspection.
 private const val OLD_LABEL = "Workman (Pro)"
 private const val NEW_LABEL = "Arabic QWERTY (Pro)"
 
