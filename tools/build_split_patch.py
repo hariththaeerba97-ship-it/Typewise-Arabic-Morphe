@@ -14,6 +14,10 @@ MAIN_JS_PATHS = [
     ROOT / "assets/public/main-es2015.a5c821569d0a5ad9e3b8.js",
     ROOT / "assets/public/main-es5.a5c821569d0a5ad9e3b8.js",
 ]
+SETTINGS_JS_PATHS = [
+    ROOT / "assets/public/5654-es2015.e705a7ffbbbc6f1fb1d7.js",
+    ROOT / "assets/public/5654-es5.e705a7ffbbbc6f1fb1d7.js",
+]
 EN_TRANSLATIONS = ROOT / "assets/public/assets/i18n/en.json"
 
 # Every Latin physical key maps to an Arabic base character.
@@ -146,7 +150,7 @@ def patch_smali():
     SMALI.write_text(text, encoding="utf-8")
 
 def main():
-    required = [QWERTY, LANGUAGES, SMALI, EN_TRANSLATIONS, *MAIN_JS_PATHS]
+    required = [QWERTY, LANGUAGES, SMALI, EN_TRANSLATIONS, *MAIN_JS_PATHS, *SETTINGS_JS_PATHS]
     for p in required:
         if not p.is_file():
             raise SystemExit(f"Required decoded file missing: {p}")
@@ -191,10 +195,22 @@ def main():
         new_languages=old_languages[:-1]+',"ar"]'
         js=replace_once(js,old_languages,new_languages,"Arabic language picker registration")
         old='if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
-        new='if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
-        p.write_text(replace_once(js,old,new,"Arabic layout selection"),encoding="utf-8")
+        new='if("arabic"===this.globalVars.settings.settings_custom_keyboard_layout)return"arabic";if(["qwerty","qwertz","azerty"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        js=replace_once(js,old,new,"Arabic layout selection")
+        old_primary='if(t&&["dvorak","colemak","neo2","workman"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        new_primary='if((this.globalVars.settings.langs[0]||"").toLowerCase().startsWith("ar"))return"arabic";if(t&&["dvorak","colemak","neo2","workman"].includes(this.globalVars.settings.settings_custom_keyboard_layout))'
+        js=replace_once(js,old_primary,new_primary,"Arabic primary-language fallback")
+        p.write_text(js,encoding="utf-8")
 
-    print(f"Created independent Arabic layout: {len(split_ids)} split-key entries; all Latin letter keys converted; Arabic language is independent; English QWERTY preserved.")
+    # Expose Arabic as a selectable layout in Advanced Settings. Reuse the
+    # Workman slot so Angular's compiled template node indexes remain stable.
+    for p in SETTINGS_JS_PATHS:
+        js=p.read_text(encoding="utf-8")
+        js=replace_once(js,'["value","workman"]','["value","arabic"]',"Arabic layout option value")
+        js=replace_once(js,'Workman (Pro)','Arabic',"Arabic layout option label")
+        p.write_text(js,encoding="utf-8")
+
+    print(f"Created independent Arabic layout: {len(split_ids)} split-key entries; Arabic selectable in Advanced Settings; English QWERTY preserved.")
 
 if __name__ == "__main__":
     main()
