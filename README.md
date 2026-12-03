@@ -1,25 +1,28 @@
-# Typewise Arabic – Morphe
+# Typewise Arabic — layout research prototype
 
-Arabic layout and patch research project for **Typewise Offline Keyboard 4.4.50**.
+Arabic layout research for **Typewise Offline Keyboard 4.4.50**, targeting Android 16.
 
-## Target
-- Android: 16
-- Base app: Typewise Offline Keyboard 4.4.50
-- Patch workflow: Morphe
-- Layout goal: Arabic letters arranged to feel familiar to users of the standard Arabic 101 / QWERTY keyboard.
+## Status: research prototype — not installable
 
-## Status
-**Project scaffold only. No APK has been patched or built yet.**
+The APK has been inspected and a separate Arabic 101/QWERTY-style layout draft prepared. **There is no completed Morphe patch and no modified/signed APK yet.**
 
-## Planned work
-1. Inspect the exact Typewise 4.4.50 APK and identify its keyboard layout resources.
-2. Confirm the Morphe patch format and compatibility requirements.
-3. Map Arabic letters to familiar Arabic 101 / QWERTY positions where the app's layout permits.
-4. Add patch source and build/install instructions.
-5. Test on Android 16.
+## Contents
+- `assets/arabic_qwerty.layout.json` — independent draft; does not replace English QWERTY.
+- `docs/REVERSE_ENGINEERING.md` — confirmed APK findings and blockers.
+- `tools/validate_layout.py` — offline structural validator.
 
-## Safety
-Keep an untouched copy of the original APK. Review patch source and compatibility before installation.
+## Findings
+- The APK contains nine built-in layout JSON files; Arabic is not among them.
+- The language list omits `ar`, and no Arabic language model was found.
+- DEX references existing layout names, so adding JSON alone does not prove the app will expose it in the layout selector.
+- The Arabic B-position emits `لا`; multi-character key output needs runtime testing.
 
-## License
-Redistribution terms are pending review of the original application's license and the patch framework's requirements.
+See [reverse-engineering findings](docs/REVERSE_ENGINEERING.md).
+
+## Validate
+```bash
+python tools/validate_layout.py assets/arabic_qwerty.layout.json
+```
+This checks structure only, not runtime compatibility.
+
+Keep an untouched original APK. The repository does not redistribute the original application. Review the app license and Morphe framework requirements before redistribution.
