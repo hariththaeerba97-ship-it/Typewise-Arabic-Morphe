@@ -37,11 +37,14 @@ jobs:
           python3 tools/build_patch.py "input/${{ inputs.source_asset }}" unsigned-arabic.apk
           unzip -t unsigned-arabic.apk
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android build tools
-        run: sdkmanager "build-tools;35.0.0"
+        run: |
+          set -euo pipefail
+          : "${ANDROID_HOME:?Android SDK is not preinstalled on this runner}"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n1)"
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "build-tools;35.0.0"
 
       - name: Generate one-time signing key and sign APK
         run: |
